@@ -59,28 +59,28 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect, onSampleSe
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-8 py-12 px-4">
+    <div className="w-full max-w-3xl mx-auto space-y-8 py-10 px-4">
       
       {/* Title */}
       <div className="text-center space-y-2">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-100">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100">
           Document Summarizer
         </h1>
-        <p className="text-sm text-slate-500 dark:text-zinc-400 max-w-md mx-auto">
-          Upload any PDF or image file to extract text, view key takeaways, and generate summaries.
+        <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+          Upload any PDF or image file to extract text, view key points, and generate summaries.
         </p>
       </div>
 
-      {/* Clean Drag-and-Drop Box */}
+      {/* Basic Clean Drag-and-Drop Box */}
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`border-2 border-dashed rounded-xl p-8 sm:p-10 text-center transition-colors cursor-pointer bg-white dark:bg-zinc-900 ${
+        className={`border-2 border-dashed rounded-xl p-8 sm:p-10 text-center transition-colors cursor-pointer bg-white dark:bg-slate-800 shadow-xs ${
           isDragging
-            ? 'border-blue-600 bg-blue-50/50 dark:bg-blue-950/30'
-            : 'border-slate-300 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-zinc-700'
+            ? 'border-blue-600 bg-blue-50/60 dark:bg-slate-700/60'
+            : 'border-slate-300 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400'
         }`}
       >
         <input
@@ -92,14 +92,16 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect, onSampleSe
         />
 
         <div className="flex flex-col items-center space-y-3">
-          <Upload className="w-8 h-8 text-slate-400 dark:text-zinc-500" />
+          <div className="p-3 rounded-full bg-blue-50 dark:bg-slate-700 text-blue-600 dark:text-blue-400">
+            <Upload className="w-6 h-6" />
+          </div>
 
           <div className="space-y-1">
-            <p className="text-sm font-semibold text-slate-800 dark:text-zinc-200">
-              Drop file here, or <span className="text-blue-600 dark:text-blue-400 underline">browse</span>
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+              Drag & drop document here, or <span className="text-blue-600 dark:text-blue-400 underline">browse</span>
             </p>
-            <p className="text-xs text-slate-500 dark:text-zinc-500">
-              Supports PDF documents and image files (scanned documents supported)
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Supports PDF files and scanned images (PNG, JPG, WEBP)
             </p>
           </div>
         </div>
@@ -113,9 +115,9 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect, onSampleSe
         </div>
       )}
 
-      {/* Clean Sample Documents */}
+      {/* Basic Sample Documents List */}
       <div className="space-y-3 pt-2">
-        <p className="text-xs font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider text-center">
+        <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-center">
           Or try a sample document:
         </p>
 
@@ -124,19 +126,19 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect, onSampleSe
             <button
               key={doc.id}
               onClick={() => onSampleSelect(doc.id)}
-              className="p-3 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-zinc-700 text-left transition-colors"
+              className="p-3.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-500 dark:hover:border-blue-400 text-left transition-colors shadow-xs group"
             >
               <div className="flex items-center space-x-2 mb-1">
                 {doc.type === 'pdf' ? (
-                  <FileText className="w-4 h-4 text-slate-500" />
+                  <FileText className="w-4 h-4 text-blue-600" />
                 ) : (
-                  <ImageIcon className="w-4 h-4 text-slate-500" />
+                  <ImageIcon className="w-4 h-4 text-emerald-600" />
                 )}
-                <span className="text-xs font-semibold text-slate-900 dark:text-zinc-200 line-clamp-1">
+                <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 line-clamp-1 group-hover:text-blue-600">
                   {doc.title}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-zinc-400 line-clamp-1">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">
                 {doc.description}
               </p>
             </button>

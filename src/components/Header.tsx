@@ -17,16 +17,18 @@ export const Header: React.FC<HeaderProps> = ({
   hasDocument
 }) => {
   return (
-    <header className="border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 sticky top-0 z-30">
+    <header className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-800 sticky top-0 z-30 shadow-xs">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
         
         {/* Simple Brand Logo & Title */}
         <div 
           onClick={onReset}
-          className="flex items-center space-x-2 cursor-pointer"
+          className="flex items-center space-x-2.5 cursor-pointer"
         >
-          <FileText className="w-5 h-5 text-slate-800 dark:text-zinc-200" />
-          <span className="font-bold text-base tracking-tight text-slate-900 dark:text-zinc-100">
+          <div className="p-1.5 rounded-md bg-blue-600 text-white">
+            <FileText className="w-4 h-4" />
+          </div>
+          <span className="font-bold text-base tracking-tight text-slate-900 dark:text-slate-100">
             KeyPage
           </span>
         </div>
@@ -36,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({
           {hasDocument && (
             <button
               onClick={onReset}
-              className="inline-flex items-center px-3 py-1.5 text-xs font-medium rounded-lg text-slate-700 dark:text-zinc-300 bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors"
+              className="inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-md text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
               New Document
@@ -45,7 +47,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={() => setDarkMode(prev => !prev)}
-            className="p-2 rounded-lg text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+            className="p-2 rounded-md text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
             title="Toggle theme"
           >
             {darkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
@@ -53,7 +55,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             onClick={onOpenSettings}
-            className="p-2 rounded-lg text-slate-500 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+            className="p-2 rounded-md text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
             title="Settings"
           >
             <Settings className="w-4 h-4" />

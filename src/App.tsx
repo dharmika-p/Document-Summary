@@ -20,9 +20,8 @@ import { generateSmartSummary } from './services/summarizer';
 import { SAMPLE_DOCUMENTS } from './data/sampleDocs';
 
 export function App() {
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  // Default to clean, friendly light mode
+  const [darkMode, setDarkMode] = useState<boolean>(false);
 
   const [currentFile, setCurrentFile] = useState<DocumentFile | null>(null);
   const [status, setStatus] = useState<ProcessingStatus>({
@@ -159,7 +158,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen bg-slate-100/70 dark:bg-slate-900 text-slate-800 dark:text-slate-100 flex flex-col font-sans transition-colors duration-200">
       
       <Header
         darkMode={darkMode}
@@ -183,15 +182,15 @@ export function App() {
         )}
 
         {status.stage === 'error' && (
-          <div className="max-w-md mx-auto my-12 p-6 bg-white dark:bg-slate-900 rounded-3xl border border-red-200 dark:border-red-800 text-center space-y-4 shadow-xl">
-            <div className="w-12 h-12 rounded-full bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 flex items-center justify-center mx-auto text-xl font-bold">
+          <div className="max-w-md mx-auto my-12 p-6 bg-white dark:bg-slate-800 rounded-2xl border border-red-200 dark:border-red-900/50 text-center space-y-4 shadow-sm">
+            <div className="w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto text-lg font-bold">
               ✕
             </div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100">Document Processing Failed</h3>
+            <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Processing Failed</h3>
             <p className="text-xs text-slate-600 dark:text-slate-400">{status.message}</p>
             <button
               onClick={handleReset}
-              className="px-4 py-2 text-xs font-bold rounded-xl text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-md"
+              className="px-4 py-2 text-xs font-semibold rounded-lg text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-xs"
             >
               Try Another Document
             </button>
@@ -219,8 +218,8 @@ export function App() {
 
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-zinc-800 py-6 text-center text-xs text-slate-500 dark:text-zinc-400">
-        <p>KeyPage • Built for Software Engineering Technical Assessment</p>
+      <footer className="border-t border-slate-200 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>KeyPage Document Summarizer • Basic Clean Edition</p>
       </footer>
 
       <SettingsModal
