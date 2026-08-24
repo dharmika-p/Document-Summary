@@ -29,7 +29,7 @@ export const Header: React.FC<HeaderProps> = ({
             <FileText className="w-4 h-4" />
           </div>
           <span className="font-semibold text-sm tracking-tight text-slate-900 dark:text-zinc-100">
-            DocuSummary
+            KeyPage
           </span>
         </div>
 

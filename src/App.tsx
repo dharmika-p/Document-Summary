@@ -219,8 +219,8 @@ export function App() {
 
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-        <p>DocuSummary Assistant • Built for Software Engineering Technical Assessment</p>
+      <footer className="border-t border-slate-200 dark:border-zinc-800 py-6 text-center text-xs text-slate-500 dark:text-zinc-400">
+        <p>KeyPage • Built for Software Engineering Technical Assessment</p>
       </footer>
 
       <SettingsModal

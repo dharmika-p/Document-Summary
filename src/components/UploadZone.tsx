@@ -63,7 +63,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect, onSampleSe
       {/* Title */}
       <div className="text-center space-y-2">
         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-100 tracking-tight">
-          Document Summary Assistant
+          KeyPage
         </h2>
         <p className="text-sm text-slate-500 dark:text-zinc-400">
           Upload any PDF or image file to extract text, generate smart summaries, and view insights.

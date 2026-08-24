@@ -1,4 +1,4 @@
-# Document Summary Assistant (DocuSummary AI)
+# KeyPage - Smart Document Summarizer & Text Extractor
 
 A modern, responsive, client-side web application built for the **Software Engineering Technical Assessment**. It accepts any PDF or Image file (scanned document), extracts the raw text automatically, generates smart summaries with configurable length presets, highlights essential key points, and provides document improvement diagnostics.
 
@@ -6,7 +6,7 @@ A modern, responsive, client-side web application built for the **Software Engin
 
 ## 📝 Brief Write-up of Approach (Deliverable #3 - 165 Words)
 
-> **DocuSummary AI** is a client-side document processing and intelligence application engineered with React 18, TypeScript, and Vite.
+> **KeyPage** is a client-side document processing and intelligence application engineered with React 18, TypeScript, and Vite.
 >
 > 1. **Text Extraction**: Digital PDFs are parsed via `pdfjs-dist` to preserve layout structure, while image files and scanned documents undergo Optical Character Recognition (OCR) using `tesseract.js`. Scanned PDFs with low text density automatically trigger fallback canvas OCR scanning.
 > 2. **Smart Summarization**: Text is analyzed using a multi-factor NLP engine combining TF-IDF word frequency scoring, sentence position weighting, and signal keyword detection. The engine dynamically outputs customizable summary lengths (**Short**, **Medium**, **Long**) and extracts categorized key points (Metrics, Action Items, Key Concepts).
@@ -25,7 +25,7 @@ A modern, responsive, client-side web application built for the **Software Engin
 | **Summary Generation** | Dynamic summary length switcher (**Short**, **Medium**, **Long**). | ✅ Complete |
 | **Key Points & Main Ideas** | Categorized bullet highlights for Metrics, Action Items, and Takeaways. | ✅ Complete |
 | **Improvement Suggestions** | Readability scoring, grade level, passive voice check, and clarity tips. | ✅ Complete |
-| **UI/UX & Mobile Responsiveness** | Dark/Light mode, split-panel viewer, raw text search, Markdown export. | ✅ Complete |
+| **UI/UX & Mobile Responsiveness** | Minimalist dark/light design, split-panel viewer, raw text search, Markdown export. | ✅ Complete |
 | **Hosting Deployment** | Pre-configured `vercel.json` and `netlify.toml` for 1-click deployment. | ✅ Complete |
 
 ---
@@ -55,8 +55,8 @@ A modern, responsive, client-side web application built for the **Software Engin
 
 ```bash
 # Clone repository
-git clone https://github.com/username/document-summary-assistant.git
-cd document-summary-assistant
+git clone https://github.com/dharmika-p/Document-Summary.git
+cd Document-Summary
 
 # Install dependencies
 npm install
@@ -66,13 +66,3 @@ npm run dev
 ```
 
 Open your browser at `http://localhost:5173`.
-
----
-
-## 📋 Assignment Submission Checklist
-
-- [x] **Primary Submission Branch**: `main`
-- [x] **Repository Public / Open-source**: Ready to push to GitHub.
-- [x] **No Unnecessary Files**: `node_modules`, `.env`, build artifacts (`dist/`) excluded via `.gitignore`.
-- [x] **Minimal & Native Dependencies**: Pure client-side implementation.
-- [x] **Brief Write-up**: Included in README (165 words).
