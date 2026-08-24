@@ -29,7 +29,7 @@ An intuitive web application that accepts PDF documents and scanned images, extr
 
 ---
 
-## 📝 Approach Overview (200 Words Max)
+## 📝 Approach Overview 
 
 > **KeyPage** is a client-side document processing application built with React 18, TypeScript, and Vite.
 >
@@ -109,16 +109,3 @@ All document parsing, OCR text extraction, readability analysis, and summarizati
 
 ---
 
-## 🚀 Deployment
-
-The project is pre-configured for 1-click deployment on **Vercel** (`vercel.json`) and **Netlify** (`netlify.toml`).
-
-- **Live Production URL**: [https://document-summary-orpin.vercel.app](https://document-summary-orpin.vercel.app)
-
----
-
-## 📌 Notes & Limitations
-
-- **Supported File Types**: `.pdf`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`.
-- **File Size Limit**: Recommended maximum file size is 50MB.
-- **OCR Processing Time**: Large high-resolution images or multi-page scanned PDFs may take a few extra seconds depending on hardware performance as Tesseract OCR operates client-side via Web Workers.
