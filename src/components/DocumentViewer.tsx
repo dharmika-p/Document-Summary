@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Search, Copy, Download, FileText, Check, Hash, Clock, AlignLeft } from 'lucide-react';
+import { Search, Copy, Download, Check } from 'lucide-react';
 import type { SummaryResult } from '../types';
 
 interface DocumentViewerProps {
@@ -29,98 +29,70 @@ export const DocumentViewer: React.FC<DocumentViewerProps> = ({ result, fileName
 
   const lines = result.extractedText.split('\n');
 
-  const searchMatchCount = searchTerm.trim()
-    ? (result.extractedText.match(new RegExp(searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')) || []).length
-    : 0;
-
   return (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden flex flex-col h-full">
-      <div className="p-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/70 flex flex-wrap items-center justify-between gap-3">
+    <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 flex flex-col h-full overflow-hidden">
+      {/* Header */}
+      <div className="p-3.5 px-4 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-2">
         <div className="flex items-center space-x-2">
-          <div className="p-2 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400">
-            <FileText className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 line-clamp-1">
-              Extracted Raw Text
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Source file: {fileName}
-            </p>
-          </div>
+          <span className="text-xs font-semibold text-slate-800 dark:text-zinc-200">
+            Extracted Text
+          </span>
+          <span className="text-[11px] text-slate-400 dark:text-zinc-500">
+            ({result.wordCount} words)
+          </span>
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex items-center space-x-1.5">
           <button
             onClick={handleCopy}
-            className="inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-xl text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors shadow-sm"
-            title="Copy raw extracted text"
+            className="p-1.5 rounded-lg text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-medium inline-flex items-center space-x-1"
+            title="Copy text"
           >
-            {copied ? <Check className="w-3.5 h-3.5 mr-1.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 mr-1.5" />}
-            {copied ? 'Copied!' : 'Copy'}
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+            <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
 
           <button
             onClick={handleDownload}
-            className="inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-xl text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-colors shadow-sm"
-            title="Download extracted text as .txt"
+            className="p-1.5 rounded-lg text-slate-600 dark:text-zinc-400 hover:bg-slate-100 dark:hover:bg-zinc-800 text-xs font-medium inline-flex items-center space-x-1"
+            title="Download .txt"
           >
-            <Download className="w-3.5 h-3.5 mr-1.5" />
-            Download .TXT
+            <Download className="w-3.5 h-3.5" />
+            <span>TXT</span>
           </button>
         </div>
       </div>
 
-      <div className="px-4 py-2.5 bg-slate-100/60 dark:bg-slate-800/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-600 dark:text-slate-400 gap-2">
-        <div className="flex items-center space-x-4">
-          <span className="inline-flex items-center">
-            <Hash className="w-3.5 h-3.5 mr-1 text-blue-500" />
-            <strong>{result.wordCount.toLocaleString()}</strong> &nbsp;words
-          </span>
-          <span className="inline-flex items-center">
-            <AlignLeft className="w-3.5 h-3.5 mr-1 text-purple-500" />
-            <strong>{result.metrics.sentenceCount}</strong> &nbsp;sentences
-          </span>
-          <span className="inline-flex items-center">
-            <Clock className="w-3.5 h-3.5 mr-1 text-amber-500" />
-            <strong>~{result.metrics.readingTimeMinutes}</strong> &nbsp;min read
-          </span>
-        </div>
-
-        <div className="relative flex-1 max-w-xs">
-          <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
+      {/* Search Bar */}
+      <div className="px-4 py-2 border-b border-slate-100 dark:border-zinc-800/80 bg-slate-50/50 dark:bg-zinc-950/40">
+        <div className="relative">
+          <Search className="w-3.5 h-3.5 absolute left-2.5 top-2 text-slate-400" />
           <input
             type="text"
-            placeholder="Search text..."
+            placeholder="Search within extracted text..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-8 pr-12 py-1 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-900 dark:text-slate-100"
+            className="w-full pl-8 pr-3 py-1 text-xs rounded-md bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 focus:outline-none focus:border-slate-400 dark:focus:border-zinc-600 text-slate-900 dark:text-zinc-100"
           />
-          {searchTerm && (
-            <span className="absolute right-2 top-1 text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300">
-              {searchMatchCount}
-            </span>
-          )}
         </div>
       </div>
 
-      <div className="p-4 overflow-y-auto max-h-[550px] font-mono text-xs text-slate-800 dark:text-slate-200 leading-relaxed space-y-1 bg-slate-50/30 dark:bg-slate-950/30">
+      {/* Main Text Content Box */}
+      <div className="p-4 overflow-y-auto max-h-[500px] font-mono text-xs text-slate-800 dark:text-zinc-300 leading-relaxed space-y-1">
         {lines.map((line, idx) => {
-          const lineNum = idx + 1;
-          const isHighlighted = searchTerm.trim() && line.toLowerCase().includes(searchTerm.toLowerCase());
-
+          const isMatch = searchTerm.trim() && line.toLowerCase().includes(searchTerm.toLowerCase());
           return (
             <div
               key={idx}
-              className={`flex items-start space-x-3 rounded px-1.5 py-0.5 ${
-                isHighlighted ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-900 dark:text-amber-100 font-semibold' : 'hover:bg-slate-100 dark:hover:bg-slate-800/50'
+              className={`flex items-start space-x-3 px-1 py-0.5 rounded ${
+                isMatch ? 'bg-amber-100 dark:bg-amber-950/60 font-semibold' : ''
               }`}
             >
-              <span className="text-slate-400 select-none w-8 text-right flex-shrink-0 font-mono text-[10px] pt-0.5">
-                {lineNum}
+              <span className="text-slate-300 dark:text-zinc-700 select-none w-6 text-right font-mono text-[10px]">
+                {idx + 1}
               </span>
               <div className="flex-1 whitespace-pre-wrap break-words">
-                {line || <span className="text-slate-300 dark:text-slate-700 italic">empty line</span>}
+                {line || <span className="text-slate-300 dark:text-zinc-800"> </span>}
               </div>
             </div>
           );

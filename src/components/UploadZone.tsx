@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Upload, FileText, Image as ImageIcon, Sparkles, AlertCircle } from 'lucide-react';
+import { Upload, FileText, Image as ImageIcon, AlertCircle } from 'lucide-react';
 import { SAMPLE_DOCUMENTS } from '../data/sampleDocs';
 
 interface UploadZoneProps {
@@ -18,12 +18,12 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect, onSampleSe
     const validImg = file.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name);
 
     if (!validPdf && !validImg) {
-      setErrorMsg('Unsupported file format. Please upload a PDF or Image file (.png, .jpg, .jpeg, .webp, .pdf).');
+      setErrorMsg('Please upload a PDF document or Image file (.png, .jpg, .webp, .pdf).');
       return;
     }
 
     if (file.size > 50 * 1024 * 1024) {
-      setErrorMsg('File size exceeds 50MB limit. Please upload a smaller document.');
+      setErrorMsg('File exceeds 50MB limit.');
       return;
     }
 
@@ -59,32 +59,27 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect, onSampleSe
   };
 
   return (
-    <div className="w-full max-w-4xl mx-auto space-y-8 py-6 px-4">
-      <div className="text-center space-y-3">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Instant PDF Text Extractor & Intelligent OCR Summarizer</span>
-        </div>
-        <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          Transform Any Document into <br className="hidden sm:inline" />
-          <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
-            Smart Summaries & Insights
-          </span>
+    <div className="w-full max-w-3xl mx-auto space-y-8 py-10 px-4">
+      {/* Title */}
+      <div className="text-center space-y-2">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-zinc-100 tracking-tight">
+          Document Summary Assistant
         </h2>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-          Upload PDF documents or scanned image files. Extract text automatically, generate tailored executive summaries, and discover document quality recommendations.
+        <p className="text-sm text-slate-500 dark:text-zinc-400">
+          Upload any PDF or image file to extract text, generate smart summaries, and view insights.
         </p>
       </div>
 
+      {/* Clean Drag-and-Drop Box */}
       <div
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         onClick={() => fileInputRef.current?.click()}
-        className={`relative border-2 border-dashed rounded-3xl p-8 sm:p-12 text-center transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md ${
+        className={`border-2 border-dashed rounded-2xl p-8 sm:p-10 text-center transition-all cursor-pointer bg-white dark:bg-zinc-900/60 ${
           isDragging
-            ? 'border-blue-500 bg-blue-50/80 dark:bg-blue-950/40 scale-[1.01]'
-            : 'border-slate-300 dark:border-slate-700 bg-white/60 dark:bg-slate-900/60 hover:border-blue-400 dark:hover:border-blue-600 hover:bg-slate-50/50 dark:hover:bg-slate-800/50'
+            ? 'border-slate-900 dark:border-zinc-300 bg-slate-50 dark:bg-zinc-800/50'
+            : 'border-slate-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-zinc-600'
         }`}
       >
         <input
@@ -95,81 +90,57 @@ export const UploadZone: React.FC<UploadZoneProps> = ({ onFileSelect, onSampleSe
           className="hidden"
         />
 
-        <div className="flex flex-col items-center justify-center space-y-4">
-          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-500/10 via-indigo-500/10 to-purple-500/10 dark:from-blue-500/20 dark:to-purple-500/20 flex items-center justify-center border border-blue-200 dark:border-blue-800/50 group-hover:scale-110 transition-transform duration-300">
-            <Upload className="w-10 h-10 text-blue-600 dark:text-blue-400 animate-bounce" />
+        <div className="flex flex-col items-center space-y-3">
+          <div className="p-3 rounded-full bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300">
+            <Upload className="w-6 h-6" />
           </div>
 
           <div className="space-y-1">
-            <p className="text-base sm:text-lg font-bold text-slate-800 dark:text-slate-100">
-              Drag & Drop your document here, or <span className="text-blue-600 dark:text-blue-400 underline decoration-2 underline-offset-2">Browse files</span>
+            <p className="text-sm font-semibold text-slate-800 dark:text-zinc-200">
+              Click to upload or drag & drop file
             </p>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Supports searchable PDFs, scanned images, contracts, reports, and purchase orders.
+            <p className="text-xs text-slate-400 dark:text-zinc-500">
+              PDF, PNG, JPG, WEBP (scanned documents supported with OCR)
             </p>
-          </div>
-
-          <div className="flex flex-wrap justify-center items-center gap-2 pt-2">
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-              <FileText className="w-3.5 h-3.5 mr-1 text-red-500" /> PDF Documents
-            </span>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-              <ImageIcon className="w-3.5 h-3.5 mr-1 text-emerald-500" /> Scanned Images (PNG, JPG, WEBP)
-            </span>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-              <Sparkles className="w-3.5 h-3.5 mr-1 text-amber-500" /> Tesseract OCR
-            </span>
           </div>
         </div>
       </div>
 
+      {/* Error Message */}
       {errorMsg && (
-        <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/60 text-red-700 dark:text-red-300 flex items-center space-x-3 text-sm">
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+        <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/50 text-red-700 dark:text-red-300 flex items-center space-x-2 text-xs">
+          <AlertCircle className="w-4 h-4 flex-shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-        <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-            Or try with sample documents:
-          </h3>
-          <span className="text-xs text-slate-500 dark:text-slate-400">1-Click Instant Demo</span>
-        </div>
+      {/* Clean Sample Documents */}
+      <div className="space-y-3 pt-2">
+        <p className="text-xs font-semibold text-slate-400 dark:text-zinc-500 uppercase tracking-wider text-center">
+          Or try a sample document:
+        </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {SAMPLE_DOCUMENTS.map((doc) => (
-            <div
+            <button
               key={doc.id}
               onClick={() => onSampleSelect(doc.id)}
-              className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-500 hover:shadow-lg transition-all duration-200 cursor-pointer group flex flex-col justify-between"
+              className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-slate-400 dark:hover:border-zinc-600 text-left transition-colors group"
             >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className={`p-2 rounded-xl text-xs font-bold ${
-                    doc.type === 'pdf'
-                      ? 'bg-red-50 text-red-600 dark:bg-red-950/60 dark:text-red-400'
-                      : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400'
-                  }`}>
-                    {doc.type.toUpperCase()}
-                  </span>
-                  <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500">
-                    {doc.category}
-                  </span>
-                </div>
-                <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-1">
+              <div className="flex items-center space-x-2 mb-1">
+                {doc.type === 'pdf' ? (
+                  <FileText className="w-3.5 h-3.5 text-slate-500" />
+                ) : (
+                  <ImageIcon className="w-3.5 h-3.5 text-slate-500" />
+                )}
+                <span className="text-xs font-semibold text-slate-900 dark:text-zinc-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-1">
                   {doc.title}
-                </h4>
-                <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                  {doc.description}
-                </p>
+                </span>
               </div>
-
-              <div className="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-medium text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
-                <span>Load Sample →</span>
-              </div>
-            </div>
+              <p className="text-[11px] text-slate-400 dark:text-zinc-500 line-clamp-1">
+                {doc.description}
+              </p>
+            </button>
           ))}
         </div>
       </div>
