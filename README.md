@@ -36,7 +36,7 @@ An intuitive web application that accepts PDF documents and scanned images, extr
 > 1. **Text Extraction**: Digital PDFs are parsed via `pdfjs-dist` to preserve layout structure. Image files and scanned documents undergo Optical Character Recognition (OCR) using `tesseract.js`. Scanned PDFs with low text density automatically trigger fallback canvas OCR.
 > 2. **Smart Summarization**: Text is analyzed using a multi-factor NLP engine combining TF-IDF word frequency scoring, sentence position weighting, and signal keyword detection. The engine dynamically generates **Short**, **Medium**, and **Long** summaries and categorizes key points into Metrics, Action Items, and Key Concepts.
 > 3. **Document Diagnostics**: Calculates Flesch-Kincaid Readability scores and generates actionable writing recommendations for sentence length, passive voice, and document structure.
-> 4. **Privacy & Architecture**: Runs 100% in the browser for zero server cost and complete data privacy, with an optional toggle for Google Gemini LLM summarization.
+> 4. **Privacy & Architecture**: Document parsing, OCR, readability analysis, and the default summarization pipeline run entirely in the browser. The optional Gemini integration sends extracted text to Google's API only when explicitly enabled by the user.
 
 ---
 
@@ -46,7 +46,6 @@ An intuitive web application that accepts PDF documents and scanned images, extr
 - **Styling**: Tailwind CSS v4, Lucide React Icons
 - **PDF Extraction**: `pdfjs-dist`
 - **OCR Engine**: `tesseract.js`
-- **Visual Feedback**: `canvas-confetti`
 
 ---
 
@@ -77,7 +76,7 @@ Open your browser at `http://localhost:5173`.
 ## 📁 Project Structure
 
 ```
-document-summary-assistant/
+Document-Summary/
 ├── src/
 │   ├── components/
 │   │   ├── Header.tsx          # Navigation header & theme toggle
